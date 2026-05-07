@@ -1,33 +1,44 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import AppBar from "@/components/app-bar";
+import { Tabs } from "expo-router";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function Layout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        headerShown: true,
+        header: ({ route }) => {
+          let title = "Home";
+          if (route.name === "perfil") title = "Perfil";
+          if (route.name === "config") title = "Configurações";
+          return <AppBar title={title} />;
+        },
+        tabBarStyle: {
+          backgroundColor: "#000000",
+          borderTopWidth: 1,
+          borderTopColor: "#333",
+        },
+        tabBarActiveTintColor: "#fff",
+        tabBarInactiveTintColor: "#aaa",
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Home",
         }}
       />
+
       <Tabs.Screen
-        name="explore"
+        name="perfil"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Perfil",
+        }}
+      />
+
+      <Tabs.Screen
+        name="config"
+        options={{
+          title: "Configurações",
         }}
       />
     </Tabs>
